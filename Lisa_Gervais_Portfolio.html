@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lisa Gervais — Senior Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2E;--navy-mid:#1C3350;--navy-soft:#253D5B;
+  --cream:#F4EFE6;--cream-light:#FAF7F3;
+  --amber:#C4793A;--amber-light:#E8A865;--amber-pale:#FDF0E3;
+  --text:#1A1A1A;--text-muted:#666;--text-light:#999;
+  --border:#E0D5C5;--white:#fff;
+  --success:#2A7A5A;--success-bg:#EAF5EF;
+  --r:8px;--rl:14px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream-light);color:var(--text);line-height:1.6;font-size:16px}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(13,27,46,0.97);backdrop-filter:blur(8px);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-name{color:#fff;font-size:15px;font-weight:500;letter-spacing:.02em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.65);text-decoration:none;font-size:13px;font-weight:400;letter-spacing:.03em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:#fff}
+
+.hero{background:var(--navy);color:#fff;padding:90px 2rem 80px}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:center}
+.hero-eyebrow{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.15em;color:var(--amber-light);margin-bottom:1.2rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);font-weight:700;line-height:1.1;margin-bottom:1.4rem;color:#fff}
+.hero h1 em{font-style:italic;color:var(--amber-light)}
+.hero-sub{font-size:17px;line-height:1.7;color:rgba(255,255,255,.65);max-width:480px;margin-bottom:2.4rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:500;letter-spacing:.02em}
+.hero-stats{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--rl);padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--amber-light);line-height:1;display:block}
+.stat-label{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px;line-height:1.4;display:block;text-transform:uppercase;letter-spacing:.05em}
+
+section{padding:80px 2rem}
+.inner{max-width:1100px;margin:0 auto}
+.section-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:var(--amber);margin-bottom:.8rem;display:block}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;line-height:1.2;color:var(--navy)}
+.section-title em{font-style:italic}
+
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+.about-text p{font-size:17px;line-height:1.8;color:#333;margin-bottom:1.2rem}
+.about-text p strong{color:var(--navy)}
+.about-pillars{display:flex;flex-direction:column;gap:1rem}
+.pillar{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--r);padding:1rem 1.2rem}
+.pillar h4{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.pillar p{font-size:13px;color:var(--text-muted);line-height:1.5}
+
+.case-study{border-top:1px solid var(--border)}
+.case-study:nth-child(odd){background:var(--cream-light)}
+.case-study:nth-child(even){background:var(--cream)}
+
+.cs-badge{background:var(--navy);color:#fff;border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-bottom:1rem}
+.cs-badge.zoom{background:var(--navy-soft)}
+.cs-dates{font-size:13px;color:var(--text-muted);margin-left:10px}
+.cs-role{font-size:14px;color:var(--amber);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.cs-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:700;line-height:1.2;color:var(--navy);margin-bottom:2rem}
+
+.cs-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:3.5rem}
+.metric-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:1.4rem;text-align:center}
+.metric-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--navy);display:block;line-height:1}
+.metric-num.amber{color:var(--amber)}
+.metric-num.green{color:var(--success)}
+.metric-label{font-size:12px;color:var(--text-muted);margin-top:6px;display:block;line-height:1.4}
+
+.cs-body{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:start}
+.narrative-block{margin-bottom:2rem}
+.narrative-block h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--amber);margin-bottom:.6rem}
+.narrative-block p{font-size:15px;line-height:1.75;color:#333}
+.narrative-block ul{margin-top:.6rem;padding-left:1.2rem}
+.narrative-block li{font-size:15px;line-height:1.7;color:#333;margin-bottom:4px}
+.narrative-block li::marker{color:var(--amber)}
+.insight-quote{background:var(--amber-pale);border-left:3px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:1rem 1.2rem;margin:1.5rem 0;font-size:14px;line-height:1.6;color:var(--navy)}
+.insight-quote strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin-bottom:4px}
+
+/* TABS */
+.tabs{display:flex;gap:0;margin-bottom:0;border-bottom:2px solid var(--border)}
+.tab{padding:10px 18px;font-size:13px;font-weight:500;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none}
+.tab.active{color:var(--navy);border-bottom-color:var(--amber)}
+.tab-content{display:none;padding-top:1.2rem}
+.tab-content.active{display:block}
+
+/* BROWSER CHROME */
+.browser{border-radius:var(--rl);overflow:hidden;border:1px solid #D0D0DC;box-shadow:0 8px 32px rgba(13,27,46,.12)}
+.browser-bar{background:#F0F0F5;border-bottom:1px solid #D8D8E0;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.bdot{width:10px;height:10px;border-radius:50%}
+.bdot:nth-child(1){background:#FF5F57}
+.bdot:nth-child(2){background:#FEBC2E}
+.bdot:nth-child(3){background:#28C840}
+.burl{background:#fff;border:1px solid #D0D0DC;border-radius:5px;padding:3px 12px;font-size:10px;color:#666;margin-left:8px;flex:1;max-width:280px;display:flex;align-items:center;gap:6px}
+.burl-lock{color:#2A7A5A;font-size:9px}
+.bscreen{background:#fff}
+
+/* ─── ELSEVIER BEFORE ─── */
+.el-before-shell{display:flex;flex-direction:column;height:320px}
+.el-before-topbar{background:#1A4E96;display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:38px;flex-shrink:0}
+.el-before-logo{color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em}
+.el-before-topnav{display:flex;gap:2px}
+.ebn{color:rgba(255,255,255,.7);font-size:9px;padding:4px 8px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.ebn:hover,.ebn.on{background:rgba(255,255,255,.15);color:#fff}
+.el-before-sub{background:#E8EDF5;border-bottom:1px solid #C8D4E8;padding:5px 14px;display:flex;align-items:center;gap:2px;flex-wrap:wrap;flex-shrink:0}
+.esn{font-size:9px;color:#3A5A8C;padding:3px 7px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.esn:hover{background:rgba(26,78,150,.1)}
+.el-before-body{flex:1;display:flex;overflow:hidden}
+.el-before-main{flex:1;padding:12px;overflow:hidden}
+.el-search{background:#fff;border:1px solid #C8D0DC;border-radius:5px;padding:5px 10px;font-size:9px;color:#999;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.el-widget-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.el-widget{background:#fff;border:1px solid #D8DDE8;border-radius:4px;padding:8px 6px;text-align:center}
+.el-widget-num{font-size:16px;font-weight:700;color:#1A4E96;display:block}
+.el-widget-lbl{font-size:7.5px;color:#888;margin-top:2px;line-height:1.3}
+.el-buried-label{font-size:8px;color:#B0A090;margin-bottom:5px;font-style:italic}
+.el-buried-row{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.el-buried-btn{background:#F8F5F0;border:1px dashed #D0C8BC;border-radius:3px;padding:6px 4px;text-align:center;font-size:7.5px;color:#B0A090}
+
+/* ─── ELSEVIER AFTER ─── */
+.el-after-shell{display:flex;height:320px}
+.el-sidebar{width:130px;background:#F9F7FF;border-right:1px solid #E2D8F4;display:flex;flex-direction:column;flex-shrink:0}
+.el-sidebar-header{background:#3E1F8A;padding:10px 12px;display:flex;align-items:center;gap:6px}
+.el-sidebar-logo{color:#fff;font-size:10px;font-weight:700}
+.el-sidebar-badge{background:rgba(255,255,255,.2);color:#fff;border-radius:3px;font-size:7px;padding:1px 5px}
+.el-nav-section{font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:#9B8FBF;padding:8px 12px 3px}
+.el-nav-item{display:flex;align-items:center;gap:7px;padding:6px 12px;font-size:9px;color:#555;cursor:pointer;transition:background .15s;border-left:2px solid transparent}
+.el-nav-item:hover{background:rgba(62,31,138,.05)}
+.el-nav-item.active{background:#EDE8F8;color:#3E1F8A;font-weight:600;border-left-color:#3E1F8A}
+.el-nav-icon{width:13px;height:13px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;opacity:.7}
+.el-nav-item.active .el-nav-icon{opacity:1}
+.el-main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.el-main-header{background:#fff;border-bottom:1px solid #EDE8F4;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.el-breadcrumb{font-size:9px;color:#999}
+.el-breadcrumb span{color:#3E1F8A}
+.el-user{display:flex;align-items:center;gap:6px}
+.el-avatar{width:22px;height:22px;border-radius:50%;background:#3E1F8A;color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.el-username{font-size:9px;color:#555}
+.el-content{flex:1;padding:12px 14px;background:#F9F7FF;overflow:hidden}
+.el-welcome{font-size:11px;font-weight:600;color:#1a1a1a;margin-bottom:10px}
+.el-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.el-kpi{background:#fff;border:1px solid #E2D8F4;border-radius:6px;padding:8px 8px;text-align:center}
+.el-kpi-n{font-size:17px;font-weight:700;color:#3E1F8A;display:block;line-height:1}
+.el-kpi-n.amber{color:#C4793A}
+.el-kpi-n.green{color:#2A7A5A}
+.el-kpi-l{font-size:7.5px;color:#888;margin-top:3px;display:block}
+.el-two-col{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.el-panel{background:#fff;border:1px solid #E2D8F4;border-radius:6px;padding:9px 10px}
+.el-panel-title{font-size:9px;font-weight:600;color:#3E1F8A;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.el-action-item{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid #F0EBF8}
+.el-action-item:last-child{border-bottom:none}
+.el-action-name{font-size:8.5px;color:#333}
+.el-action-badge{font-size:7.5px;border-radius:3px;padding:2px 6px;font-weight:600}
+.el-action-badge.urgent{background:#FEF0E6;color:#C4793A}
+.el-action-badge.ok{background:#EAF5EF;color:#2A7A5A}
+.el-action-badge.new{background:#EDE8F8;color:#3E1F8A}
+.el-resource{background:linear-gradient(135deg,#3E1F8A,#6B4DB5);border-radius:6px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between}
+.el-resource-text h4{font-size:9px;font-weight:700;color:#fff;margin-bottom:2px}
+.el-resource-text p{font-size:8px;color:rgba(255,255,255,.7)}
+.el-resource-btn{background:#fff;color:#3E1F8A;border-radius:4px;padding:4px 9px;font-size:8px;font-weight:700;white-space:nowrap}
+
+/* ─── PENDO FLOW ─── */
+.pendo-shell{display:flex;flex-direction:column;height:340px}
+.pendo-app-header{background:#3E1F8A;height:38px;display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0}
+.pendo-app-logo{color:#fff;font-size:10px;font-weight:700}
+.pendo-app-nav{display:flex;gap:1px;margin-left:auto}
+.pan{color:rgba(255,255,255,.6);font-size:9px;padding:3px 8px;border-radius:3px;cursor:pointer}
+.pan.on{background:rgba(255,255,255,.15);color:#fff}
+.pendo-body{flex:1;display:flex;overflow:hidden}
+.pendo-left{width:130px;background:#F9F7FF;border-right:1px solid #E2D8F4;flex-shrink:0}
+.pendo-left .el-nav-section,.pendo-left .el-nav-item{all:revert}
+.pendo-left .el-nav-section{font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:#9B8FBF;padding:8px 12px 3px;display:block}
+.pendo-left .el-nav-item{display:flex;align-items:center;gap:7px;padding:6px 12px;font-size:9px;color:#555;cursor:pointer;border-left:2px solid transparent}
+.pendo-left .el-nav-item.active{background:#EDE8F8;color:#3E1F8A;font-weight:600;border-left-color:#3E1F8A}
+.pendo-left .el-nav-icon{width:13px;height:13px;font-size:9px;opacity:.7}
+.pendo-right{flex:1;padding:12px 14px;background:#F9F7FF;position:relative;overflow:hidden}
+
+.pendo-form-card{background:#fff;border:1px solid #E2D8F4;border-radius:8px;padding:12px}
+.pendo-form-title{font-size:11px;font-weight:600;color:#1a1a1a;margin-bottom:3px}
+.pendo-form-sub{font-size:9px;color:#888;margin-bottom:10px}
+.pendo-type-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.ptype{border:1px solid #E0D8F4;border-radius:5px;padding:8px 5px;text-align:center;cursor:pointer}
+.ptype.selected{border:2px solid #3E1F8A;background:#F2EDFC}
+.ptype-icon{font-size:15px;display:block;margin-bottom:3px}
+.ptype-name{font-size:8.5px;font-weight:600;color:#333}
+.ptype-sub{font-size:7.5px;color:#999;margin-top:1px}
+.ptype.selected .ptype-name{color:#3E1F8A}
+.pendo-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pfield label{font-size:8px;color:#666;display:block;margin-bottom:2px}
+.pfield input{width:100%;border:1px solid #D8D0EC;border-radius:4px;padding:5px 8px;font-size:9px;color:#333;outline:none}
+.pfield input:focus{border-color:#3E1F8A}
+
+.pendo-tooltip-bubble{position:absolute;bottom:14px;right:14px;left:150px;background:#fff;border:1px solid #E2D8F4;border-radius:10px;box-shadow:0 4px 20px rgba(62,31,138,.15);z-index:10}
+.ptb-header{background:#3E1F8A;border-radius:9px 9px 0 0;padding:9px 12px;display:flex;align-items:center;justify-content:space-between}
+.ptb-badge{background:rgba(255,255,255,.2);color:#fff;border-radius:100px;padding:2px 8px;font-size:8px;font-weight:600}
+.ptb-close{color:rgba(255,255,255,.6);font-size:12px;cursor:pointer;line-height:1}
+.ptb-body{padding:10px 12px}
+.ptb-title{font-size:11px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.ptb-text{font-size:9.5px;color:#555;line-height:1.55;margin-bottom:8px}
+.ptb-progress{margin-bottom:8px}
+.ptb-prog-label{display:flex;justify-content:space-between;font-size:8px;color:#999;margin-bottom:4px}
+.ptb-bar{background:#EDE8F8;border-radius:100px;height:4px}
+.ptb-bar-fill{background:#3E1F8A;border-radius:100px;height:100%;width:60%}
+.ptb-actions{display:flex;justify-content:space-between;align-items:center}
+.ptb-skip{font-size:9px;color:#999;cursor:pointer;text-decoration:underline}
+.ptb-btns{display:flex;gap:6px}
+.ptb-btn{border-radius:4px;padding:5px 12px;font-size:9px;font-weight:600;cursor:pointer;border:none}
+.ptb-btn.ghost{background:transparent;border:1px solid #D0C8DC;color:#555}
+.ptb-btn.primary{background:#3E1F8A;color:#fff}
+.ptb-connector{position:absolute;left:-1px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:7px solid #3E1F8A}
+
+/* ─── ZOOM JOURNEY ─── */
+.zm-shell{display:flex;height:340px}
+.zm-sidebar{width:110px;background:#1E1E2E;display:flex;flex-direction:column;flex-shrink:0}
+.zm-sidebar-logo{padding:10px 12px 0;display:flex;align-items:center;gap:5px}
+.zm-logo-icon{width:22px;height:22px;background:#2D8CFF;border-radius:5px;display:flex;align-items:center;justify-content:center}
+.zm-logo-icon svg{width:13px;height:13px;fill:#fff}
+.zm-logo-text{color:#fff;font-size:10px;font-weight:700}
+.zm-nav-group{margin-top:10px;flex:1}
+.zm-nav-lbl{font-size:7.5px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);padding:8px 12px 3px;display:block}
+.zm-nav-item{display:flex;align-items:center;gap:7px;padding:6px 12px;font-size:9px;color:rgba(255,255,255,.5);cursor:pointer;border-left:2px solid transparent}
+.zm-nav-item.active{background:rgba(255,255,255,.07);color:#fff;border-left-color:#2D8CFF}
+.zm-nav-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.2);flex-shrink:0}
+.zm-nav-item.active .zm-nav-dot{background:#2D8CFF}
+.zm-main{flex:1;background:#F7F8FB;overflow:hidden;display:flex;flex-direction:column}
+.zm-topbar{background:#fff;border-bottom:1px solid #E8E8F0;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.zm-greeting{font-size:10px;font-weight:600;color:#1a1a1a}
+.zm-greeting span{font-weight:400;color:#888}
+.zm-top-actions{display:flex;gap:6px}
+.zm-btn{background:#2D8CFF;color:#fff;border-radius:5px;padding:4px 10px;font-size:8.5px;font-weight:600;cursor:pointer}
+.zm-btn.ghost{background:transparent;border:1px solid #D0D0E0;color:#555}
+.zm-content{flex:1;padding:12px 14px;overflow:hidden}
+
+.zm-checklist{background:#fff;border:1px solid #E0E0EE;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.zm-checklist-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.zm-checklist-title{font-size:10px;font-weight:700;color:#1a1a1a}
+.zm-checklist-prog{font-size:9px;color:#888}
+.zm-progress-bar{background:#E8E8F0;border-radius:100px;height:4px;margin-bottom:10px;overflow:hidden}
+.zm-progress-fill{background:#2D8CFF;border-radius:100px;height:100%;width:60%;transition:width .5s}
+.zm-steps{display:flex;flex-direction:column;gap:4px}
+.zm-step{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;transition:background .15s}
+.zm-step:hover{background:#F0F2FF}
+.zm-step.done{opacity:.6}
+.zm-step.active{background:#EFF5FF;border:1px solid #C0D8FF}
+.zm-step-check{width:16px;height:16px;border-radius:50%;border:1.5px solid #CBD0E0;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;color:transparent}
+.zm-step.done .zm-step-check{background:#2A7A5A;border-color:#2A7A5A;color:#fff}
+.zm-step.active .zm-step-check{border-color:#2D8CFF;background:#EFF5FF}
+.zm-step-info{flex:1}
+.zm-step-name{font-size:9px;font-weight:600;color:#1a1a1a}
+.zm-step.done .zm-step-name{text-decoration:line-through;color:#999}
+.zm-step-sub{font-size:8px;color:#888;margin-top:1px}
+.zm-step-tag{font-size:7.5px;border-radius:3px;padding:2px 6px;font-weight:600;white-space:nowrap}
+.zm-step-tag.done-tag{background:#EAF5EF;color:#2A7A5A}
+.zm-step-tag.active-tag{background:#E5EFFF;color:#2D8CFF}
+.zm-step-tag.locked{background:#F0F0F5;color:#999}
+
+.zm-nudge{background:linear-gradient(135deg,#2D8CFF,#1A6CD4);border-radius:7px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between}
+.zm-nudge-text h4{font-size:9px;font-weight:700;color:#fff;margin-bottom:2px}
+.zm-nudge-text p{font-size:8px;color:rgba(255,255,255,.8)}
+.zm-nudge-btn{background:#fff;color:#2D8CFF;border-radius:4px;padding:5px 10px;font-size:8.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+
+/* ─── ZOOM FUNNEL ─── */
+.zm-funnel-shell{background:#fff;display:flex;flex-direction:column;height:340px}
+.zm-funnel-header{background:#1E1E2E;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.zm-funnel-logo{color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;gap:6px}
+.zm-funnel-chip{background:rgba(45,140,255,.3);color:#fff;border-radius:3px;padding:2px 7px;font-size:8px}
+.zm-funnel-tabs{display:flex;gap:1px;margin-right:auto;margin-left:16px}
+.zm-ftab{color:rgba(255,255,255,.5);font-size:9px;padding:3px 8px;border-radius:3px;cursor:pointer}
+.zm-ftab.on{background:rgba(255,255,255,.12);color:#fff}
+.zm-funnel-body{flex:1;padding:12px 16px;background:#F7F8FB;overflow:hidden}
+.zm-funnel-title{font-size:10px;font-weight:700;color:#1a1a1a;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.zm-funnel-date{font-size:8.5px;color:#888;font-weight:400}
+
+.funnel-bars{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.funnel-row{display:grid;grid-template-columns:100px 1fr 55px 55px 55px;align-items:center;gap:8px;font-size:9px}
+.funnel-row.header{color:#888;font-weight:600;font-size:8px;text-transform:uppercase;letter-spacing:.06em;padding-bottom:4px;border-bottom:1px solid #E8E8F0}
+.funnel-stage{color:#333;font-size:8.5px}
+.funnel-bar-wrap{background:#E8E8F2;border-radius:100px;height:8px;position:relative;overflow:visible}
+.funnel-bar-before{position:absolute;top:0;left:0;height:100%;border-radius:100px;background:#C0C8E0;opacity:.6}
+.funnel-bar-after{position:absolute;top:0;left:0;height:100%;border-radius:100px;background:#2D8CFF}
+.funnel-pct-before{color:#999;text-align:right;font-size:8px}
+.funnel-pct-after{color:#2D8CFF;font-weight:700;text-align:right;font-size:8.5px}
+.funnel-lift{font-size:8.5px;font-weight:700;text-align:right}
+.funnel-lift.pos{color:#2A7A5A}
+.funnel-lift.drop{color:#C4793A}
+
+.funnel-legend{display:flex;gap:14px;margin-bottom:10px}
+.funnel-legend-item{display:flex;align-items:center;gap:5px;font-size:8.5px;color:#555}
+.funnel-legend-dot{width:9px;height:9px;border-radius:2px}
+.legend-before{background:#C0C8E0}
+.legend-after{background:#2D8CFF}
+
+.zm-insight-strip{background:#fff;border:1px solid #E0E0EE;border-radius:6px;padding:8px 10px;display:flex;gap:14px}
+.zm-insight-item{flex:1;text-align:center}
+.zm-insight-n{font-size:16px;font-weight:700;color:#1a1a1a;display:block}
+.zm-insight-n.blue{color:#2D8CFF}
+.zm-insight-n.green{color:#2A7A5A}
+.zm-insight-l{font-size:7.5px;color:#888;display:block;margin-top:2px}
+
+/* SKILLS */
+.skills-section{background:var(--navy)}
+.skills-section .section-label{color:var(--amber-light)}
+.skills-section .section-title{color:#fff}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.skill-group{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--rl);padding:1.4rem}
+.skill-group h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--amber-light);margin-bottom:1rem}
+.skill-chip{display:inline-block;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border-radius:100px;padding:4px 11px;font-size:12px;margin:3px 3px 3px 0;border:1px solid rgba(255,255,255,.12)}
+
+.contact{background:var(--cream);text-align:center;padding:80px 2rem}
+.contact p{font-size:16px;color:var(--text-muted);max-width:480px;margin:0 auto 2rem}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;border-radius:100px;padding:12px 24px;font-size:14px;font-weight:500;transition:background .2s}
+.contact-link:hover{background:var(--navy-mid)}
+.contact-link.amber{background:var(--amber)}
+.contact-link.amber:hover{background:#b06b2c}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+.screen-note{font-size:11px;color:var(--text-light);margin-top:.8rem;font-style:italic}
+
+@media(max-width:900px){
+  .hero-inner,.about-grid,.cs-body{grid-template-columns:1fr}
+  .cs-metrics{grid-template-columns:1fr 1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .cs-metrics{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:60px 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Lisa Gervais</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#elsevier">Elsevier</a></li>
+    <li><a href="#zoom">Zoom</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="fade-in">
+      <div class="hero-eyebrow">Senior Product Manager · Denver, CO</div>
+      <h1>Turning <em>complex portals</em> into confident client experiences</h1>
+      <p class="hero-sub">10+ years leading B2B SaaS products from discovery through adoption — specializing in portal UX, client journey design, onboarding, and product-led growth.</p>
+      <div class="hero-tags">
+        <span class="tag">Portal Experience</span>
+        <span class="tag">Client Journey</span>
+        <span class="tag">PLG &amp; Onboarding</span>
+        <span class="tag">Navigation &amp; IA</span>
+        <span class="tag">Self-Service Design</span>
+        <span class="tag">Pendo MVP</span>
+      </div>
+    </div>
+    <div class="hero-stats fade-in">
+      <div class="stat"><span class="stat-num">25%</span><span class="stat-label">Feature adoption lift<br>Elsevier portal redesign</span></div>
+      <div class="stat"><span class="stat-num">30%</span><span class="stat-label">Faster time-to-value<br>Zoom PLG initiative</span></div>
+      <div class="stat"><span class="stat-num">45%</span><span class="stat-label">Support efficiency gain<br>Elsevier SLA redesign</span></div>
+      <div class="stat"><span class="stat-num">15%</span><span class="stat-label">Ticket reduction<br>Self-service resource center</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="inner">
+    <span class="section-label">Philosophy</span>
+    <h2 class="section-title">How I think about <em>product</em></h2>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>I've spent my career at the intersection of <strong>user experience and business outcome</strong> — specifically in the moments where a product is feature-complete but clients still can't find the value inside it.</p>
+        <p>My approach starts with the journey. I map how clients actually move through a product — not how the roadmap assumes they do — and identify where the experience breaks down. Then I design systems: navigation, information architecture, in-product guidance, and self-service content that hands clients a clear thread to follow.</p>
+        <p>The metrics I care about aren't vanity. <strong>Adoption, time-to-value, support deflection, and repeat engagement</strong> tell you whether clients are actually succeeding with your product. Everything else is noise.</p>
+      </div>
+      <div class="about-pillars fade-in">
+        <div class="pillar"><h4>Diagnose before designing</h4><p>Poor adoption is almost never a product quality problem — it's a navigation or comprehension problem. I start there.</p></div>
+        <div class="pillar"><h4>Systems over features</h4><p>Individual features don't drive engagement. Coherent, well-connected experiences do. I obsess over the connective tissue.</p></div>
+        <div class="pillar"><h4>Data-informed, not data-paralyzed</h4><p>I use Snowflake, Tableau, and Pendo to validate decisions — but I make the call when the signal is imperfect, because it usually is.</p></div>
+        <div class="pillar"><h4>Ruthless about scope</h4><p>I've shipped more by saying no clearly than by fitting everything in. Priority is a choice, not a list.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ELSEVIER CASE STUDY ═══════════════════ -->
+<section class="case-study" id="elsevier">
+  <div class="inner">
+    <div class="fade-in">
+      <span class="cs-badge">Elsevier</span><span class="cs-dates">Mar 2018 – Jan 2022 · Philadelphia, PA</span>
+      <div class="cs-role">Sr. PM, Onboarding &amp; Client Experience</div>
+      <h2 class="cs-title">The portal that hid its own value<br>— and how I fixed it</h2>
+    </div>
+
+    <div class="cs-metrics fade-in">
+      <div class="metric-card"><span class="metric-num amber">+25%</span><span class="metric-label">Feature adoption across core platform capabilities</span></div>
+      <div class="metric-card"><span class="metric-num green">–15%</span><span class="metric-label">Support ticket volume via self-service resource center</span></div>
+      <div class="metric-card"><span class="metric-num">+45%</span><span class="metric-label">Support efficiency after SLA &amp; workflow redesign</span></div>
+    </div>
+
+    <div class="cs-body">
+      <div class="cs-narrative fade-in">
+        <div class="narrative-block">
+          <h3>The Problem</h3>
+          <p>Elsevier's content-creation platform had a full feature set — but over 70% of users were abandoning core features within their first few sessions. The initial diagnosis was a training gap. The real diagnosis was different.</p>
+        </div>
+        <div class="insight-quote">
+          <strong>The insight</strong>
+          After mapping user journeys in Pendo and conducting usability sessions, I found clients weren't confused by the features — they couldn't find them. The navigation had 14 top-level items with no hierarchy, and powerful features were buried three clicks deep with no surface-level signaling.
+        </div>
+        <div class="narrative-block">
+          <h3>My Approach</h3>
+          <ul>
+            <li>Rebuilt information architecture from 14 flat items to 5 grouped sections based on user mental models, not org structure</li>
+            <li>Designed and deployed Pendo-driven in-product guidance: contextual tooltips, onboarding checklists, and feature spotlights at the point of need</li>
+            <li>Launched a self-service resource center — searchable hub for tutorials, release notes, how-tos — embedded in the portal sidebar</li>
+            <li>Partnered with support to redesign SLAs and defect escalation, reducing mean time to resolution by weeks</li>
+          </ul>
+        </div>
+        <div class="narrative-block">
+          <h3>Outcomes</h3>
+          <p>Feature adoption climbed 25% within two quarters of launch. Support ticket volume dropped 15%. Support efficiency improved 45%. Recognized as Pendo MVP and invited to speak at Pendo User Conferences.</p>
+        </div>
+      </div>
+
+      <div class="cs-visual fade-in">
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab(this,'el-before')">Before: flat nav</button>
+          <button class="tab" onclick="switchTab(this,'el-after')">After: redesign</button>
+          <button class="tab" onclick="switchTab(this,'el-pendo')">Pendo guidance</button>
+        </div>
+
+        <div class="tab-content active" id="el-before">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:.8rem">Original portal: 14-item flat navigation, no information hierarchy, core features buried</p>
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="bdot"></div><div class="bdot"></div><div class="bdot"></div>
+              <div class="burl"><span class="burl-lock">🔒</span>platform.elsevier.com/dashboard</div>
+            </div>
+            <div class="bscreen">
+              <div class="el-before-shell">
+                <div class="el-before-topbar">
+                  <div class="el-before-logo">ELSEVIER</div>
+                  <div class="el-before-topnav">
+                    <div class="ebn on">Dashboard</div><div class="ebn">Projects</div><div class="ebn">Submissions</div>
+                    <div class="ebn">Reviews</div><div class="ebn">Proofing</div><div class="ebn">Production</div>
+                    <div class="ebn">Archiving</div><div class="ebn">Reporting</div><div class="ebn">Analytics</div>
+                    <div class="ebn">Team</div><div class="ebn">Settings</div><div class="ebn">Help</div>
+                    <div class="ebn">Exports</div><div class="ebn">Admin</div>
+                  </div>
+                </div>
+                <div class="el-before-sub">
+                  <div class="esn">All projects</div><div class="esn">My projects</div><div class="esn">Shared</div>
+                  <div class="esn">Archived</div><div class="esn">By journal</div><div class="esn">By status</div>
+                  <div class="esn">Due this week</div><div class="esn">Overdue</div>
+                </div>
+                <div class="el-before-body">
+                  <div class="el-before-main">
+                    <div class="el-search"><span>Search projects, files, settings, features...</span><span style="font-size:9px;color:#bbb">⌘K</span></div>
+                    <div style="font-size:9px;font-weight:600;color:#333;margin-bottom:6px">Overview</div>
+                    <div class="el-widget-row">
+                      <div class="el-widget"><span class="el-widget-num">47</span><div class="el-widget-lbl">Active Projects</div></div>
+                      <div class="el-widget"><span class="el-widget-num">12</span><div class="el-widget-lbl">Pending Reviews</div></div>
+                      <div class="el-widget"><span class="el-widget-num">8</span><div class="el-widget-lbl">In Production</div></div>
+                      <div class="el-widget"><span class="el-widget-num">3</span><div class="el-widget-lbl">Overdue</div></div>
+                    </div>
+                    <div class="el-buried-label">More features (scroll Admin → Tools → Advanced to access)</div>
+                    <div class="el-buried-row">
+                      <div class="el-buried-btn">Collaborative Edit ✦ new</div>
+                      <div class="el-buried-btn">Auto-Proof ✦ new</div>
+                      <div class="el-buried-btn">Analytics v2</div>
+                      <div class="el-buried-btn">Bulk Export</div>
+                      <div class="el-buried-btn">Templates</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="screen-note">Illustrative mockup — recreated from discovery research.</p>
+        </div>
+
+        <div class="tab-content" id="el-after">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:.8rem">Redesigned portal: grouped sidebar nav, personalized home, embedded resource center</p>
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="bdot"></div><div class="bdot"></div><div class="bdot"></div>
+              <div class="burl"><span class="burl-lock">🔒</span>platform.elsevier.com/home</div>
+            </div>
+            <div class="bscreen">
+              <div class="el-after-shell">
+                <div class="el-sidebar">
+                  <div class="el-sidebar-header">
+                    <div class="el-sidebar-logo">ELSEVIER</div>
+                    <div class="el-sidebar-badge">PM</div>
+                  </div>
+                  <div class="el-nav-section">Workflow</div>
+                  <div class="el-nav-item active"><div class="el-nav-icon">🏠</div>Home</div>
+                  <div class="el-nav-item"><div class="el-nav-icon">📁</div>Projects</div>
+                  <div class="el-nav-item"><div class="el-nav-item" style="all:unset;display:flex;align-items:center;gap:7px;padding:6px 12px;font-size:9px;color:#555;cursor:pointer"><div class="el-nav-icon">✍️</div>Submissions</div></div>
+                  <div class="el-nav-item"><div class="el-nav-icon">🔍</div>Reviews</div>
+                  <div class="el-nav-section">Insights</div>
+                  <div class="el-nav-item"><div class="el-nav-icon">📊</div>Analytics</div>
+                  <div class="el-nav-item"><div class="el-nav-icon">📈</div>Reports</div>
+                  <div class="el-nav-section">Support</div>
+                  <div class="el-nav-item" style="color:#3E1F8A;font-weight:600;border-left:2px solid #3E1F8A;background:#EDE8F8"><div class="el-nav-icon">📚</div>Resources</div>
+                  <div class="el-nav-item"><div class="el-nav-icon">⚙️</div>Settings</div>
+                </div>
+                <div class="el-main">
+                  <div class="el-main-header">
+                    <div class="el-breadcrumb">Home › <span>Dashboard</span></div>
+                    <div class="el-user">
+                      <div class="el-avatar">SJ</div>
+                      <div class="el-username">Sarah J.</div>
+                    </div>
+                  </div>
+                  <div class="el-content">
+                    <div class="el-welcome">Good morning, Sarah — here's your week at a glance</div>
+                    <div class="el-kpi-row">
+                      <div class="el-kpi"><span class="el-kpi-n">47</span><span class="el-kpi-l">Active projects</span></div>
+                      <div class="el-kpi"><span class="el-kpi-n amber">3</span><span class="el-kpi-l">Need action today</span></div>
+                      <div class="el-kpi"><span class="el-kpi-n green">94%</span><span class="el-kpi-l">On schedule</span></div>
+                    </div>
+                    <div class="el-two-col">
+                      <div class="el-panel">
+                        <div class="el-panel-title">Action required</div>
+                        <div class="el-action-item"><span class="el-action-name">Nature Comms — proof ready</span><span class="el-action-badge urgent">Due today</span></div>
+                        <div class="el-action-item"><span class="el-action-name">LANCET — reviewer response</span><span class="el-action-badge urgent">Overdue</span></div>
+                        <div class="el-action-item"><span class="el-action-name">New: Collaborative Edit</span><span class="el-action-badge new">Try it →</span></div>
+                        <div class="el-action-item"><span class="el-action-name">Cell Press — on track</span><span class="el-action-badge ok">On schedule</span></div>
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:6px">
+                        <div class="el-panel" style="flex:1">
+                          <div class="el-panel-title">Quick actions</div>
+                          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px">
+                            <div style="background:#F2EDFC;border-radius:4px;padding:5px;text-align:center;font-size:8px;color:#3E1F8A;font-weight:600;cursor:pointer">+ New project</div>
+                            <div style="background:#F2EDFC;border-radius:4px;padding:5px;text-align:center;font-size:8px;color:#3E1F8A;font-weight:600;cursor:pointer">Upload manuscript</div>
+                            <div style="background:#F2EDFC;border-radius:4px;padding:5px;text-align:center;font-size:8px;color:#3E1F8A;font-weight:600;cursor:pointer">View analytics</div>
+                            <div style="background:#F2EDFC;border-radius:4px;padding:5px;text-align:center;font-size:8px;color:#3E1F8A;font-weight:600;cursor:pointer">Export report</div>
+                          </div>
+                        </div>
+                        <div class="el-resource">
+                          <div class="el-resource-text">
+                            <h4>📚 Resource Center</h4>
+                            <p>Tutorials · Release notes · How-tos</p>
+                          </div>
+                          <div class="el-resource-btn">Explore →</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="screen-note">Illustrative mockup — reflects post-launch IA and design direction.</p>
+        </div>
+
+        <div class="tab-content" id="el-pendo">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:.8rem">Pendo-driven in-product guidance surfacing new capability at the moment of relevance</p>
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="bdot"></div><div class="bdot"></div><div class="bdot"></div>
+              <div class="burl"><span class="burl-lock">🔒</span>platform.elsevier.com/projects/new</div>
+            </div>
+            <div class="bscreen">
+              <div class="pendo-shell">
+                <div class="pendo-app-header">
+                  <div class="pendo-app-logo">ELSEVIER</div>
+                  <div class="pendo-app-nav">
+                    <div class="pan">Home</div><div class="pan on">Projects</div><div class="pan">Reviews</div><div class="pan">Resources</div>
+                  </div>
+                </div>
+                <div class="pendo-body">
+                  <div class="pendo-left">
+                    <span class="el-nav-section">Workflow</span>
+                    <div class="el-nav-item"><div class="el-nav-icon">🏠</div>Home</div>
+                    <div class="el-nav-item active"><div class="el-nav-icon">📁</div>Projects</div>
+                    <div class="el-nav-item"><div class="el-nav-icon">✍️</div>Submissions</div>
+                    <div class="el-nav-item"><div class="el-nav-icon">🔍</div>Reviews</div>
+                    <span class="el-nav-section">Insights</span>
+                    <div class="el-nav-item"><div class="el-nav-icon">📊</div>Analytics</div>
+                  </div>
+                  <div class="pendo-right">
+                    <div class="pendo-form-card">
+                      <div class="pendo-form-title">New project setup</div>
+                      <div class="pendo-form-sub">Step 1 of 3 — Select your project type</div>
+                      <div class="pendo-type-row">
+                        <div class="ptype"><span class="ptype-icon">📄</span><div class="ptype-name">Standard</div><div class="ptype-sub">Single author</div></div>
+                        <div class="ptype"><span class="ptype-icon">⚡</span><div class="ptype-name">Fast Track</div><div class="ptype-sub">Expedited review</div></div>
+                        <div class="ptype selected"><span class="ptype-icon">✨</span><div class="ptype-name">Collaborative</div><div class="ptype-sub">Multi-reviewer</div></div>
+                      </div>
+                      <div class="pendo-fields">
+                        <div class="pfield"><label>Journal name</label><input type="text" value="Nature Communications" readonly></div>
+                        <div class="pfield"><label>Submission deadline</label><input type="text" value="Apr 28, 2026" readonly></div>
+                      </div>
+                    </div>
+                    <div class="pendo-tooltip-bubble">
+                      <div class="ptb-connector"></div>
+                      <div class="ptb-header">
+                        <div class="ptb-badge">✦ New feature</div>
+                        <div class="ptb-close">×</div>
+                      </div>
+                      <div class="ptb-body">
+                        <div class="ptb-title">Try Collaborative Edit — cut review time in half</div>
+                        <div class="ptb-text">Multiple reviewers can annotate and track changes simultaneously. Teams using this feature complete review cycles 40% faster on average.</div>
+                        <div class="ptb-progress">
+                          <div class="ptb-prog-label"><span>Getting started tour</span><span>Step 3 of 5</span></div>
+                          <div class="ptb-bar"><div class="ptb-bar-fill"></div></div>
+                        </div>
+                        <div class="ptb-actions">
+                          <div class="ptb-skip">Skip tour</div>
+                          <div class="ptb-btns">
+                            <div class="ptb-btn ghost">← Back</div>
+                            <div class="ptb-btn primary">Show me how →</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="screen-note">Illustrative mockup — represents Pendo tooltip guidance design pattern deployed across 12+ feature touchpoints.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ZOOM CASE STUDY ═══════════════════ -->
+<section class="case-study" id="zoom">
+  <div class="inner">
+    <div class="fade-in">
+      <span class="cs-badge zoom">Zoom</span><span class="cs-dates">Jan 2022 – Jun 2024 · Denver, CO</span>
+      <div class="cs-role">Sr. PM, Onboarding &amp; Product-Led Growth</div>
+      <h2 class="cs-title">Redesigning the journey from<br>sign-up to <em>staying</em></h2>
+    </div>
+
+    <div class="cs-metrics fade-in">
+      <div class="metric-card"><span class="metric-num amber">+30%</span><span class="metric-label">User engagement across the Zoom ecosystem</span></div>
+      <div class="metric-card"><span class="metric-num green">30%</span><span class="metric-label">Faster time-to-value through activation-focused design</span></div>
+      <div class="metric-card"><span class="metric-num">5+</span><span class="metric-label">A/B onboarding flow variants tested in Snowflake + Tableau</span></div>
+    </div>
+
+    <div class="cs-body">
+      <div class="cs-narrative fade-in">
+        <div class="narrative-block">
+          <h3>The Challenge</h3>
+          <p>Zoom's growth had created a sprawling product ecosystem — Meetings, Phone, Webinars, Contact Center, Whiteboard. Users were activating on one surface and going dark on others. Engagement metrics showed strong sign-ups and weak sustained usage.</p>
+        </div>
+        <div class="insight-quote">
+          <strong>The insight</strong>
+          Journey analytics in Snowflake revealed that 60%+ of users who churned had never completed a second meaningful action after their first session. The path from first value to second value was invisible.
+        </div>
+        <div class="narrative-block">
+          <h3>My Approach</h3>
+          <ul>
+            <li>Mapped the full activation journey across user segments — identified 3 high-drop moments in onboarding flows using Snowflake and Tableau</li>
+            <li>Designed and A/B tested 5+ onboarding flow variants, using second-session activation as the north-star metric</li>
+            <li>Built a progressive onboarding checklist surfaced in the product home — visible, achievable, dismissible</li>
+            <li>Shipped "next-best-action" nudges at key workflow moments (first meeting end, first invite sent)</li>
+            <li>Led quarterly roadmap reviews with finance, IT, and CS to align priorities and surface dependencies early</li>
+          </ul>
+        </div>
+        <div class="narrative-block">
+          <h3>Outcomes</h3>
+          <p>User engagement improved 30%. Time-to-value improved 30% — measured from sign-up to "aha moment" completion. The activation checklist became a standard pattern adopted by two additional product teams.</p>
+        </div>
+      </div>
+
+      <div class="cs-visual fade-in">
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab(this,'zm-journey')">Activation journey</button>
+          <button class="tab" onclick="switchTab(this,'zm-funnel')">Funnel analysis</button>
+        </div>
+
+        <div class="tab-content active" id="zm-journey">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:.8rem">Progressive onboarding checklist — designed to surface next-best-action at every session</p>
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="bdot"></div><div class="bdot"></div><div class="bdot"></div>
+              <div class="burl"><span class="burl-lock">🔒</span>zoom.us/home</div>
+            </div>
+            <div class="bscreen">
+              <div class="zm-shell">
+                <div class="zm-sidebar">
+                  <div class="zm-sidebar-logo">
+                    <div class="zm-logo-icon"><svg viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8zm13 8l-5-3V9l5-3v10z"/></svg></div>
+                    <div class="zm-logo-text">Zoom</div>
+                  </div>
+                  <div class="zm-nav-group">
+                    <span class="zm-nav-lbl">Main</span>
+                    <div class="zm-nav-item active"><div class="zm-nav-dot"></div>Home</div>
+                    <div class="zm-nav-item"><div class="zm-nav-dot"></div>Meetings</div>
+                    <div class="zm-nav-item"><div class="zm-nav-dot"></div>Webinars</div>
+                    <span class="zm-nav-lbl">Products</span>
+                    <div class="zm-nav-item"><div class="zm-nav-dot"></div>Phone</div>
+                    <div class="zm-nav-item"><div class="zm-nav-dot"></div>Whiteboard</div>
+                    <div class="zm-nav-item"><div class="zm-nav-dot"></div>Contact Ctr</div>
+                    <span class="zm-nav-lbl">Account</span>
+                    <div class="zm-nav-item"><div class="zm-nav-dot"></div>Team</div>
+                    <div class="zm-nav-item"><div class="zm-nav-dot"></div>Settings</div>
+                  </div>
+                </div>
+                <div class="zm-main">
+                  <div class="zm-topbar">
+                    <div class="zm-greeting">Good afternoon, <span>Lisa</span> 👋</div>
+                    <div class="zm-top-actions">
+                      <div class="zm-btn ghost">Schedule</div>
+                      <div class="zm-btn">+ New meeting</div>
+                    </div>
+                  </div>
+                  <div class="zm-content">
+                    <div class="zm-checklist">
+                      <div class="zm-checklist-header">
+                        <div class="zm-checklist-title">Get the most out of Zoom</div>
+                        <div class="zm-checklist-prog">3 of 5 complete</div>
+                      </div>
+                      <div class="zm-progress-bar"><div class="zm-progress-fill"></div></div>
+                      <div class="zm-steps">
+                        <div class="zm-step done">
+                          <div class="zm-step-check">✓</div>
+                          <div class="zm-step-info"><div class="zm-step-name">Set up your profile</div></div>
+                          <div class="zm-step-tag done-tag">Done</div>
+                        </div>
+                        <div class="zm-step done">
+                          <div class="zm-step-check">✓</div>
+                          <div class="zm-step-info"><div class="zm-step-name">Host your first meeting</div></div>
+                          <div class="zm-step-tag done-tag">Done</div>
+                        </div>
+                        <div class="zm-step done">
+                          <div class="zm-step-check">✓</div>
+                          <div class="zm-step-info"><div class="zm-step-name">Connect your calendar</div></div>
+                          <div class="zm-step-tag done-tag">Done</div>
+                        </div>
+                        <div class="zm-step active">
+                          <div class="zm-step-check"></div>
+                          <div class="zm-step-info">
+                            <div class="zm-step-name">Invite your team</div>
+                            <div class="zm-step-sub">Unlock shared recordings &amp; team chat</div>
+                          </div>
+                          <div class="zm-step-tag active-tag">Up next</div>
+                        </div>
+                        <div class="zm-step">
+                          <div class="zm-step-check"></div>
+                          <div class="zm-step-info">
+                            <div class="zm-step-name">Try Zoom Phone</div>
+                            <div class="zm-step-sub">Replace your business phone line</div>
+                          </div>
+                          <div class="zm-step-tag locked">Locked</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="zm-nudge">
+                      <div class="zm-nudge-text">
+                        <h4>📧 You're one step away from full collaboration</h4>
+                        <p>Invite your team to unlock shared recordings, team chat, and scheduling</p>
+                      </div>
+                      <div class="zm-nudge-btn">Invite team →</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="screen-note">Illustrative mockup — reflects final checklist design shipped after 5-variant A/B test.</p>
+        </div>
+
+        <div class="tab-content" id="zm-funnel">
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:.8rem">Activation funnel — before vs. after redesign, measured in Snowflake + visualized in Tableau</p>
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="bdot"></div><div class="bdot"></div><div class="bdot"></div>
+              <div class="burl"><span class="burl-lock">🔒</span>tableau.zoom-internal.com / onboarding-funnel</div>
+            </div>
+            <div class="bscreen">
+              <div class="zm-funnel-shell">
+                <div class="zm-funnel-header">
+                  <div class="zm-funnel-logo">
+                    Zoom Analytics
+                    <div class="zm-funnel-chip">Internal</div>
+                  </div>
+                  <div class="zm-funnel-tabs">
+                    <div class="zm-ftab on">Activation funnel</div>
+                    <div class="zm-ftab">Cohort retention</div>
+                    <div class="zm-ftab">A/B results</div>
+                    <div class="zm-ftab">Segment breakdown</div>
+                  </div>
+                </div>
+                <div class="zm-funnel-body">
+                  <div class="zm-funnel-title">
+                    Onboarding activation funnel — cohort comparison
+                    <span class="zm-funnel-date">Q2 2022 (before) vs Q4 2022 (after)</span>
+                  </div>
+                  <div class="funnel-legend">
+                    <div class="funnel-legend-item"><div class="funnel-legend-dot legend-before"></div>Before redesign</div>
+                    <div class="funnel-legend-item"><div class="funnel-legend-dot legend-after"></div>After redesign</div>
+                  </div>
+                  <div class="funnel-bars">
+                    <div class="funnel-row header">
+                      <div>Stage</div><div>Completion rate</div><div>Before</div><div>After</div><div>Lift</div>
+                    </div>
+                    <div class="funnel-row">
+                      <div class="funnel-stage">Sign-up</div>
+                      <div class="funnel-bar-wrap"><div class="funnel-bar-before" style="width:100%"></div><div class="funnel-bar-after" style="width:100%"></div></div>
+                      <div class="funnel-pct-before">100%</div>
+                      <div class="funnel-pct-after">100%</div>
+                      <div class="funnel-lift">—</div>
+                    </div>
+                    <div class="funnel-row">
+                      <div class="funnel-stage">Profile set up</div>
+                      <div class="funnel-bar-wrap"><div class="funnel-bar-before" style="width:72%"></div><div class="funnel-bar-after" style="width:88%"></div></div>
+                      <div class="funnel-pct-before">72%</div>
+                      <div class="funnel-pct-after">88%</div>
+                      <div class="funnel-lift pos">+16pp</div>
+                    </div>
+                    <div class="funnel-row">
+                      <div class="funnel-stage">First meeting hosted</div>
+                      <div class="funnel-bar-wrap"><div class="funnel-bar-before" style="width:54%"></div><div class="funnel-bar-after" style="width:71%"></div></div>
+                      <div class="funnel-pct-before">54%</div>
+                      <div class="funnel-pct-after">71%</div>
+                      <div class="funnel-lift pos">+17pp</div>
+                    </div>
+                    <div class="funnel-row">
+                      <div class="funnel-stage" style="font-weight:600">Team invite sent</div>
+                      <div class="funnel-bar-wrap"><div class="funnel-bar-before" style="width:31%"></div><div class="funnel-bar-after" style="width:52%"></div></div>
+                      <div class="funnel-pct-before">31%</div>
+                      <div class="funnel-pct-after" style="color:#2A7A5A;font-weight:700">52%</div>
+                      <div class="funnel-lift pos" style="color:#2A7A5A">+21pp ★</div>
+                    </div>
+                    <div class="funnel-row">
+                      <div class="funnel-stage">"Aha" moment reached</div>
+                      <div class="funnel-bar-wrap"><div class="funnel-bar-before" style="width:22%"></div><div class="funnel-bar-after" style="width:42%"></div></div>
+                      <div class="funnel-pct-before">22%</div>
+                      <div class="funnel-pct-after">42%</div>
+                      <div class="funnel-lift pos">+20pp</div>
+                    </div>
+                    <div class="funnel-row">
+                      <div class="funnel-stage">30-day retained</div>
+                      <div class="funnel-bar-wrap"><div class="funnel-bar-before" style="width:18%"></div><div class="funnel-bar-after" style="width:31%"></div></div>
+                      <div class="funnel-pct-before">18%</div>
+                      <div class="funnel-pct-after">31%</div>
+                      <div class="funnel-lift pos">+13pp</div>
+                    </div>
+                  </div>
+                  <div class="zm-insight-strip">
+                    <div class="zm-insight-item"><span class="zm-insight-n blue">+30%</span><span class="zm-insight-l">Engagement lift (overall)</span></div>
+                    <div class="zm-insight-item"><span class="zm-insight-n green">+30%</span><span class="zm-insight-l">Faster time-to-value</span></div>
+                    <div class="zm-insight-item"><span class="zm-insight-n">★ Team invite</span><span class="zm-insight-l">Highest-impact redesign moment</span></div>
+                    <div class="zm-insight-item"><span class="zm-insight-n">5</span><span class="zm-insight-l">A/B variants tested before shipping</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="screen-note">Illustrative mockup — funnel structure and lift percentages reflect actual initiative outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section" id="skills">
+  <div class="inner">
+    <span class="section-label">Toolkit</span>
+    <h2 class="section-title" style="color:#fff">Skills &amp; <em style="color:var(--amber-light)">tools</em></h2>
+    <div class="skills-grid">
+      <div class="skill-group fade-in">
+        <h3>Product craft</h3>
+        <span class="skill-chip">Portal UX &amp; IA</span><span class="skill-chip">Journey mapping</span>
+        <span class="skill-chip">Onboarding design</span><span class="skill-chip">Self-service systems</span>
+        <span class="skill-chip">A/B testing</span><span class="skill-chip">PLG strategy</span>
+        <span class="skill-chip">Roadmapping</span><span class="skill-chip">Agile / Scrum</span>
+        <span class="skill-chip">Stakeholder alignment</span><span class="skill-chip">0-to-1 product</span>
+      </div>
+      <div class="skill-group fade-in">
+        <h3>Data &amp; analytics</h3>
+        <span class="skill-chip">Snowflake</span><span class="skill-chip">Tableau</span>
+        <span class="skill-chip">Pendo</span><span class="skill-chip">Google Analytics</span>
+        <span class="skill-chip">SQL</span><span class="skill-chip">Funnel analysis</span>
+        <span class="skill-chip">Cohort analysis</span><span class="skill-chip">Event tracking</span>
+      </div>
+      <div class="skill-group fade-in">
+        <h3>Tools &amp; certifications</h3>
+        <span class="skill-chip">Figma</span><span class="skill-chip">Jira</span>
+        <span class="skill-chip">Confluence</span><span class="skill-chip">Productboard</span>
+        <span class="skill-chip">GitHub</span>
+        <span class="skill-chip">Lean Six Sigma YB</span>
+        <span class="skill-chip">IAAP Web Accessibility</span>
+        <span class="skill-chip">AI for PMs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="inner">
+    <span class="section-label">Get in touch</span>
+    <h2 class="section-title">Let's talk about <em>your portal</em></h2>
+    <p>Actively exploring senior PM roles in Denver — particularly in B2B SaaS, ad-tech, and performance marketing platforms.</p>
+    <div class="contact-links">
+      <a href="mailto:lisaagervais@gmail.com" class="contact-link amber">Email Lisa →</a>
+      <a href="https://linkedin.com/in/lisagervais" class="contact-link" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<script>
+function switchTab(btn, id) {
+  var vis = btn.closest('.cs-visual');
+  vis.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  vis.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);} });
+},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
