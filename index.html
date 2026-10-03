@@ -333,7 +333,32 @@ section{padding:80px 2rem}
   .nav-links{display:none}
   section{padding:60px 1.2rem}
 }
-</style>
+
+.tc-intro{max-width:760px;font-size:16px;line-height:1.75;color:#333;margin-bottom:2.5rem}
+.tc-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:3.5rem}
+.tc-case{background:var(--white);border:1px solid var(--border);border-radius:var(--rl);padding:1.6rem}
+.tc-case .num{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.tc-case h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin:.4rem 0 .5rem;line-height:1.25}
+.tc-case .sub{font-size:14px;color:var(--text-muted);margin-bottom:1rem;font-style:italic}
+.tc-case h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--navy);margin:1rem 0 .3rem}
+.tc-case p,.tc-case li{font-size:14px;line-height:1.65;color:#333}
+.tc-case ul{padding-left:1.1rem}.tc-case li::marker{color:var(--amber)}
+.tc-table-head{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--navy);margin-bottom:.4rem}
+.tc-table-sub{font-size:14px;color:var(--text-muted);margin-bottom:1rem}
+.chip-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+.chip-filter{font:inherit;font-size:13px;font-weight:500;padding:6px 16px;border-radius:100px;border:1px solid var(--border);background:var(--white);color:var(--text-muted);cursor:pointer;transition:all .2s}
+.chip-filter:hover{border-color:var(--amber)}
+.chip-filter.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tc-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--rl);background:var(--white)}
+.tc-table{width:100%;border-collapse:collapse;font-size:14px}
+.tc-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);padding:12px 14px;border-bottom:2px solid var(--border);background:var(--cream-light)}
+.tc-table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.tc-table tr:last-child td{border-bottom:none}
+.tc-table tr.hide{display:none}
+.role-pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;white-space:nowrap}
+.role-pill.led{background:var(--amber-pale);color:var(--amber)}
+.role-pill.pm{background:var(--success-bg);color:var(--success)}
+@media(max-width:900px){.tc-cases{grid-template-columns:1fr}}</style>
 </head>
 <body>
 
@@ -343,6 +368,7 @@ section{padding:80px 2rem}
     <li><a href="#about">About</a></li>
     <li><a href="#elsevier">Elsevier</a></li>
     <li><a href="#zoom">Zoom</a></li>
+    <li><a href="#team-chat">Team Chat</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -871,6 +897,138 @@ section{padding:80px 2rem}
   </div>
 </section>
 
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• ZOOM TEAM CHAT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<section class="case-study" id="team-chat">
+  <div class="inner">
+    <div class="fade-in">
+      <span class="cs-badge zoom">Zoom Team Chat</span><span class="cs-dates">Jan 2022 â€“ Jun 2024</span>
+      <div class="cs-role">Senior Product Manager, Team Chat</div>
+      <h2 class="cs-title">57 launches across desktop, mobile<br>and the <em>admin portal</em></h2>
+    </div>
+    <div class="cs-metrics fade-in">
+      <div class="metric-card"><span class="metric-num amber">37</span><span class="metric-label">Launches I led end to end</span></div>
+      <div class="metric-card"><span class="metric-num">~20</span><span class="metric-label">More launches as product manager</span></div>
+      <div class="metric-card"><span class="metric-num green">250K</span><span class="metric-label">Members supported in a single channel</span></div>
+    </div>
+    <p class="tc-intro fade-in">Most of my Team Chat work fell into four areas: making Chat easier to navigate, making it work for very large companies, helping it grow beyond meetings, and smoothing out everyday messaging. These are the three case studies I'd most want to talk through.</p>
+    <div class="tc-cases fade-in">
+      <div class="tc-case">
+        <span class="num">Case study 1 Â· Navigation</span>
+        <h3>Rebuilding the Chat sidebar</h3>
+        <p class="sub">Letting people shape Chat around how they work, instead of one crowded list.</p>
+        <h4>The problem</h4>
+        <p>Channels, Shared Spaces, meeting chats, external contacts and drafts all competed for space in one sidebar. People scrolled to find what needed them, and badges from busy channels drowned out the messages that mattered.</p>
+        <h4>What we built</h4>
+        <ul>
+          <li>Two-tier layout: a draggable tab rail plus the chat list for the selected tab</li>
+          <li>Per-tab badges: all messages, mentions only or off</li>
+          <li>Starred chats and folders can become tabs; drafts and bookmarks live in More</li>
+          <li>Sent tab and a Today filter for meeting chats</li>
+        </ul>
+        <h4>My role</h4>
+        <p>Led the design and build. It launched after I left in June 2024, and built on the mobile redesign, folder sorting and filter work I'd shipped.</p>
+      </div>
+      <div class="tc-case">
+        <span class="num">Case study 2 Â· Enterprise</span>
+        <h3>Making Chat work for very large companies</h3>
+        <p class="sub">Giving admins what they needed to run company-wide channels.</p>
+        <h4>The problem</h4>
+        <p>One channel couldn't hold everyone, anyone could @all thousands of people, announcements got buried in replies, and directory syncs posted join and leave messages that could hint at reorgs.</p>
+        <h4>What we built</h4>
+        <ul>
+          <li><strong>Reach everyone:</strong> channels up to 250,000 members, default channels that add every user</li>
+          <li><strong>Keep it usable:</strong> @all restrictions, replies-only posting, hidden sync messages</li>
+          <li><strong>Admin control:</strong> account-level channel types, locked default channels, auto-archive, Shared Spaces</li>
+        </ul>
+        <h4>My role</h4>
+        <p>Led the series of launches for large accounts.</p>
+      </div>
+      <div class="tc-case">
+        <span class="num">Case study 3 Â· Growth</span>
+        <h3>Turning external chats into a growth loop</h3>
+        <p class="sub">A clear, safe way to chat with people outside your company that also brings new people into Zoom.</p>
+        <h4>The problem</h4>
+        <p>Starting a chat with someone outside your company was confusing, with no clear path for someone without a Zoom account. Every external request was a missed chance to bring a new person into Zoom.</p>
+        <h4>What we built</h4>
+        <ul>
+          <li>Type an email to start a 1:1 chat, clearly labeled as a contact request</li>
+          <li>Invitee gets an email and an in-app notification, then signs in or signs up</li>
+          <li>On accept, the chat opens with the first message already there</li>
+          <li>Invitations expire after 30 days</li>
+        </ul>
+        <h4>My role</h4>
+        <p>Led external chat invitations.</p>
+      </div>
+    </div>
+    <h3 class="tc-table-head fade-in">Everything I shipped</h3>
+    <p class="tc-table-sub fade-in">"Led" means I owned it end to end; "PM" means I was a product manager on it.</p>
+    <div class="chip-filters fade-in" id="tc-filters"><button class="chip-filter active" data-f="all">All 57</button><button class="chip-filter" data-f="Navigation">Navigation</button><button class="chip-filter" data-f="Enterprise">Enterprise</button><button class="chip-filter" data-f="Growth">Growth</button><button class="chip-filter" data-f="Everyday">Everyday</button></div>
+    <div class="tc-table-wrap fade-in">
+      <table class="tc-table">
+        <thead><tr><th>Launch</th><th>Theme</th><th>Role</th><th>What it did</th></tr></thead>
+        <tbody id="tc-rows">
+<tr data-theme="Navigation"><td><strong>New customizable sidebar</strong></td><td>Navigation</td><td><span class="role-pill led">Led</span></td><td>Two-tier sidebar with reorderable tabs, per-tab badges, Sent tab and filters (launched after I left)</td></tr>
+<tr data-theme="Navigation"><td><strong>Mobile Chat redesign</strong></td><td>Navigation</td><td><span class="role-pill led">Led</span></td><td>Vertical tabs, reorderable toolbar, unread-first order and filters on mobile</td></tr>
+<tr data-theme="Navigation"><td><strong>Sort chats within folders</strong></td><td>Navigation</td><td><span class="role-pill led">Led</span></td><td>Custom, unread-first or alphabetical order per folder</td></tr>
+<tr data-theme="Navigation"><td><strong>Sidebar filter updates</strong></td><td>Navigation</td><td><span class="role-pill led">Led</span></td><td>Desktop filters matched mobile; Mentions dropped @all</td></tr>
+<tr data-theme="Navigation"><td><strong>Resizable compose box</strong></td><td>Navigation</td><td><span class="role-pill led">Led</span></td><td>Taller compose box on Mac, then drag-to-expand on mobile</td></tr>
+<tr data-theme="Navigation"><td><strong>Jump to message</strong></td><td>Navigation</td><td><span class="role-pill led">Led</span></td><td>Open the original message from any file in Resources</td></tr>
+<tr data-theme="Navigation"><td><strong>Group chat deduping</strong></td><td>Navigation</td><td><span class="role-pill led">Led</span></td><td>New chat with the same people opens the existing group</td></tr>
+<tr data-theme="Navigation"><td><strong>Higher draft limit</strong></td><td>Navigation</td><td><span class="role-pill led">Led</span></td><td>100 to 300 drafts, with a Drafts and Sent tab and a warning</td></tr>
+<tr data-theme="Navigation"><td><strong>Unified search</strong></td><td>Navigation</td><td><span class="role-pill pm">PM</span></td><td>One search across contacts, chats, channels and files</td></tr>
+<tr data-theme="Navigation"><td><strong>Separate Team Chat tab on mobile</strong></td><td>Navigation</td><td><span class="role-pill pm">PM</span></td><td>Split Meet &amp; Chat into Meetings and Team Chat tabs</td></tr>
+<tr data-theme="Navigation"><td><strong>Mobile parity with desktop</strong></td><td>Navigation</td><td><span class="role-pill pm">PM</span></td><td>Mobile caught up on 1:1s, mentions, channels and groups</td></tr>
+<tr data-theme="Enterprise"><td><strong>Shared Spaces</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Group channels and members by team, project or department</td></tr>
+<tr data-theme="Enterprise"><td><strong>Default channels</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Admins auto-add everyone to up to 5 channels, later with an option to lock them in</td></tr>
+<tr data-theme="Enterprise"><td><strong>@all restrictions</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Channel owners can limit or turn off @all</td></tr>
+<tr data-theme="Enterprise"><td><strong>Replies-only posting</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Announcement channels where members can only reply in threads</td></tr>
+<tr data-theme="Enterprise"><td><strong>250,000-member channels</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Public and announcement channels up to 250,000 members</td></tr>
+<tr data-theme="Enterprise"><td><strong>Hide sync join and leave messages</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Admins hide system messages from synced user groups</td></tr>
+<tr data-theme="Enterprise"><td><strong>Account-level channel types</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Admins set public or private channel creation for the whole account</td></tr>
+<tr data-theme="Enterprise"><td><strong>Archiving</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Manual and auto-archive, plus admin archive and unarchive in the portal</td></tr>
+<tr data-theme="Enterprise"><td><strong>Simpler retention</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Group chats and channels follow the owner&#39;s retention period</td></tr>
+<tr data-theme="Enterprise"><td><strong>1 GB file sharing</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>File limit raised from 512 MB to 1 GB</td></tr>
+<tr data-theme="Enterprise"><td><strong>Email to channels</strong></td><td>Enterprise</td><td><span class="role-pill led">Led</span></td><td>Channels and chats get an email address, with domain controls</td></tr>
+<tr data-theme="Enterprise"><td><strong>Multiple channel admins</strong></td><td>Enterprise</td><td><span class="role-pill pm">PM</span></td><td>Up to 50 admins per channel</td></tr>
+<tr data-theme="Enterprise"><td><strong>Restrict who adds members</strong></td><td>Enterprise</td><td><span class="role-pill pm">PM</span></td><td>Admins limit who can add members and external users</td></tr>
+<tr data-theme="Enterprise"><td><strong>Request access to private channels</strong></td><td>Enterprise</td><td><span class="role-pill pm">PM</span></td><td>Ask to join from a link; admins approve</td></tr>
+<tr data-theme="Enterprise"><td><strong>&quot;Only visible to you&quot; app messages</strong></td><td>Enterprise</td><td><span class="role-pill pm">PM</span></td><td>App replies shown only to the person who triggered them</td></tr>
+<tr data-theme="Growth"><td><strong>External chat invitations</strong></td><td>Growth</td><td><span class="role-pill led">Led</span></td><td>Invite anyone by email to a 1:1 chat; they sign in or sign up to accept</td></tr>
+<tr data-theme="Growth"><td><strong>Admin control of continuous meeting chat</strong></td><td>Growth</td><td><span class="role-pill led">Led</span></td><td>Admins turn on a group chat for every scheduled meeting</td></tr>
+<tr data-theme="Growth"><td><strong>Consistent link previews</strong></td><td>Growth</td><td><span class="role-pill led">Led</span></td><td>Meeting chat link previews work like Chat&#39;s</td></tr>
+<tr data-theme="Growth"><td><strong>Character limit alerts</strong></td><td>Growth</td><td><span class="role-pill led">Led</span></td><td>Live warning and count before a message gets too long</td></tr>
+<tr data-theme="Growth"><td><strong>Call from a 1:1 chat on mobile</strong></td><td>Growth</td><td><span class="role-pill led">Led</span></td><td>Phone call button in the chat header</td></tr>
+<tr data-theme="Growth"><td><strong>Team Chat relaunch</strong></td><td>Growth</td><td><span class="role-pill pm">PM</span></td><td>Zoom Chat became Team Chat, with in-meeting chat sharing</td></tr>
+<tr data-theme="Growth"><td><strong>Schedule a meeting from a channel</strong></td><td>Growth</td><td><span class="role-pill pm">PM</span></td><td>Invite the whole channel to a meeting from Chat</td></tr>
+<tr data-theme="Growth"><td><strong>Get Started guide</strong></td><td>Growth</td><td><span class="role-pill pm">PM</span></td><td>Onboarding for first-time Chat users</td></tr>
+<tr data-theme="Growth"><td><strong>Meeting chat file sync</strong></td><td>Growth</td><td><span class="role-pill pm">PM</span></td><td>Files and images sync between a meeting and its group chat</td></tr>
+<tr data-theme="Growth"><td><strong>Add guests to meeting chat</strong></td><td>Growth</td><td><span class="role-pill pm">PM</span></td><td>Hosts are prompted to add guests after the meeting</td></tr>
+<tr data-theme="Growth"><td><strong>Richer in-meeting chat</strong></td><td>Growth</td><td><span class="role-pill pm">PM</span></td><td>Images, rich text, quotes and deletes in meeting chat</td></tr>
+<tr data-theme="Growth"><td><strong>AI smart scheduling</strong></td><td>Growth</td><td><span class="role-pill pm">PM</span></td><td>AI suggests a meeting time when a chat implies one</td></tr>
+<tr data-theme="Everyday"><td><strong>Scheduled messages</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Send later, including at the recipient&#39;s work hours</td></tr>
+<tr data-theme="Everyday"><td><strong>Read receipts</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>See who read your latest message in chats up to 20 people</td></tr>
+<tr data-theme="Everyday"><td><strong>Edit messages with attachments</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Add or change text, images and files after sending</td></tr>
+<tr data-theme="Everyday"><td><strong>Markdown</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Format messages with markdown syntax</td></tr>
+<tr data-theme="Everyday"><td><strong>Keep formatting on paste</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Pasted text keeps bold, italics and lists on mobile</td></tr>
+<tr data-theme="Everyday"><td><strong>Cmd/Ctrl + K links</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Keyboard shortcut to add a hyperlink</td></tr>
+<tr data-theme="Everyday"><td><strong>Forward message</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Clearer naming and matching options on desktop and mobile</td></tr>
+<tr data-theme="Everyday"><td><strong>QR code scanning</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Shortcut, flashlight and scanning from photos on mobile</td></tr>
+<tr data-theme="Everyday"><td><strong>Custom emojis</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Org-wide custom emojis with admin controls, then better sorting and hover previews</td></tr>
+<tr data-theme="Everyday"><td><strong>Reaction notifications</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Activity Center cards when someone reacts to your message</td></tr>
+<tr data-theme="Everyday"><td><strong>More Activity Center notifications</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Permission and channel changes in Activity Center</td></tr>
+<tr data-theme="Everyday"><td><strong>GIPHY search</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>30 live-loading results, then trending GIFs by default</td></tr>
+<tr data-theme="Everyday"><td><strong>Sentence Completion setting</strong></td><td>Everyday</td><td><span class="role-pill led">Led</span></td><td>Choose whether the space bar accepts AI suggestions</td></tr>
+<tr data-theme="Everyday"><td><strong>Inline video playback</strong></td><td>Everyday</td><td><span class="role-pill pm">PM</span></td><td>Play shared videos inside Chat</td></tr>
+<tr data-theme="Everyday"><td><strong>Message reminders</strong></td><td>Everyday</td><td><span class="role-pill pm">PM</span></td><td>Set a reminder on any message (mobile)</td></tr>
+<tr data-theme="Everyday"><td><strong>Out-of-office status</strong></td><td>Everyday</td><td><span class="role-pill pm">PM</span></td><td>OOO presence status, with the identity and presence team</td></tr>
+<tr data-theme="Everyday"><td><strong>More translation languages</strong></td><td>Everyday</td><td><span class="role-pill pm">PM</span></td><td>12 more languages for message translation</td></tr>
+<tr data-theme="Everyday"><td><strong>AI Team Chat Compose</strong></td><td>Everyday</td><td><span class="role-pill pm">PM</span></td><td>AI drafts messages and replies</td></tr>
+<tr data-theme="Everyday"><td><strong>AI thread summaries</strong></td><td>Everyday</td><td><span class="role-pill pm">PM</span></td><td>AI summarizes long threads</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 <section class="skills-section" id="skills">
   <div class="inner">
     <span class="section-label">Toolkit</span>
@@ -928,6 +1086,14 @@ var io = new IntersectionObserver(function(entries){
   entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);} });
 },{threshold:.1});
 document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el);});
-</script>
+
+document.querySelectorAll('#tc-filters .chip-filter').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#tc-filters .chip-filter').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');
+    var f=b.dataset.f;
+    document.querySelectorAll('#tc-rows tr').forEach(function(r){r.classList.toggle('hide',f!=='all'&&r.dataset.theme!==f);});
+  });
+});</script>
 </body>
 </html>
